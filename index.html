@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PlayList Manager</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="logo_badge">
+          <div class="logo">
+            <div class="l">
+              <i class="ti ti-vinyl"></i>
+            </div>
+            <div class="l_t">
+              <h3>VynPlay</h3>
+              <p>Playlist Manager</p>
+            </div>
+          </div>
+
+          <div class="badge">
+            <div class="song_badge">
+              <p id="totalSong">-</p>
+              <p>songs</p>
+            </div>
+
+            <div class="song_badge">
+              <p>#<span id="currentSong">-</span></p>
+              <p>playing</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="add_song">
+        <h5>ADD A SONG</h5>
+        <div class="input">
+          <input type="text" id="songTitle" placeholder="Type song title..." />
+          <input type="text" id="ArtistName" placeholder="Artist Name..." />
+        </div>
+
+        <div class="group_btns">
+          <button id="addSongBtn" class="btn">
+            <i class="ti ti-arrow-bar-to-down"></i> Add to end
+          </button>
+          <button id="unshiftBtn" class="btn">
+            <i class="ti ti-arrow-bar-to-up"></i> Add to start
+          </button>
+          <button id="popBtn" class="btn">
+            <i class="ti ti-player-skip-forward"></i> Remove Last
+          </button>
+          <button id="shiftBtn" class="btn">
+            <i class="ti ti-player-skip-back"></i> Remove First
+          </button>
+          <button id="spliceBtn" class="btn">
+            <i class="ti ti-trash"></i> Remove song
+          </button>
+          <button id="indexOfBtn" class="btn">
+            <i class="ti ti-search"></i> Find position
+          </button>
+        </div>
+
+        <input
+          type="text"
+          class="search"
+          id="findSongInput"
+          placeholder="Find song title..."
+        />
+      </div>
+
+      <div class="current_playList">
+        <h5>CURRENT PLAYLIST</h5>
+        <div class="cards"></div>
+      </div>
+
+      <div class="result">
+        <p>
+          <i class="ti ti-map-pin"></i>
+          <span id="playingSong">"-"</span> is at position
+          <span id="currentPosition">-</span> in your playlist
+        </p>
+      </div>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,278 @@
+:root {
+  /* Backgrounds */
+  --bg-primary: #0e0b1a; /* main app background */
+  --bg-secondary: #130f22; /* cards, sections */
+  --bg-elevated: #1a1330; /* stats, input fields */
+  --bg-hover: #1e1535; /* hover states */
+
+  /* Purple (primary brand color) */
+  --purple-light: #cecbf6; /* text on purple */
+  --purple-mid: #afa9ec; /* secondary text */
+  --purple-main: #7f77dd; /* icons, accents */
+  --purple-deep: #534ab7; /* muted text, labels */
+  --purple-dark: #3c3489; /* buttons */
+
+  /* Gold (accent color) */
+  --gold-main: #ef9f27; /* headings, highlights */
+  --gold-dark: #ba7517; /* gold button borders */
+  --gold-bg: #633806; /* gold button background */
+
+  /* Borders */
+  --border-main: #2a2040; /* default borders */
+  --border-purple: #534ab7; /* purple borders */
+
+  /* Status colors */
+  --teal-bg: #085041; /* add to start button bg */
+  --teal-text: #9fe1cb; /* add to start button text */
+  --coral-bg: #712b13; /* remove button bg */
+  --coral-text: #f5c4b3; /* remove button text */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--bg-primary);
+  color: var(--purple-light);
+
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+main {
+  background: var(--bg-secondary);
+  max-width: 700px;
+  width: 90%;
+  margin: 2rem auto;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  border: 0.5px solid var(--border-main);
+  padding: 1.5rem;
+}
+
+.logo_badge {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.l {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--purple-main);
+  height: 30px;
+  width: 30px;
+  border-radius: 5px;
+}
+
+.l i {
+  font-size: 1.5em;
+  color: #eeedfe;
+}
+
+.l_t h3 {
+  color: var(--gold-main);
+}
+
+.l_t p {
+  color: var(--purple-dark);
+}
+
+.badge {
+  display: flex;
+  gap: 10px;
+}
+
+.song_badge {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 50px;
+  width: 55px;
+  padding: 5px;
+  background: var(--bg-elevated);
+  border: 0.5px solid var(--border-main);
+  border-radius: 8px;
+}
+
+.song_badge p:nth-child(1) {
+  color: var(--gold-main);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.song_badge p:nth-child(2) {
+  font-size: 10px;
+  color: var(--purple-deep);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.add_song,
+.current_playList {
+  background: var(--bg-secondary);
+  border: 0.5px solid var(--border-main);
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 15px;
+}
+
+.add_song h5,
+.current_playList h5 {
+  color: var(--purple-deep);
+  margin-bottom: 5px;
+}
+
+.input {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+}
+
+.input input,
+.search {
+  padding: 8px 10px;
+  width: 50%;
+  background: var(--bg-elevated);
+  outline: none;
+  border: none;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  border: 0.5px solid var(--border-main);
+  transition: 0.3s ease-in-out all;
+  color: var(--purple-deep);
+}
+
+.input input:focus {
+  border: 0.5px solid var(--gold-main);
+}
+
+.group_btns {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.btn,
+.cancel button {
+  width: 30%;
+  padding: 8px;
+  background: var(--bg-elevated);
+  outline: none;
+  border: none;
+  font-size: 12px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  border: 1px solid var(--border-main);
+  transition: 0.3s ease-in-out all;
+  color: var(--purple-light);
+  cursor: pointer;
+}
+
+.btn:hover,
+.cancel button:hover {
+  transform: scale(0.96);
+  background: var(--purple-dark);
+  color: var(--purple-light);
+  border: 1px solid var(--border-purple);
+}
+
+.search {
+  display: none;
+  width: 100%;
+}
+
+.search:focus {
+  border: 0.5px solid var(--gold-main);
+}
+
+.card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  margin-bottom: 10px;
+  background: var(--bg-primary);
+  border-radius: 10px;
+  border: 1px solid var(--border-main);
+}
+
+.card.active {
+  background: var(--bg-elevated);
+  border: 1.5px solid var(--border-purple);
+}
+
+.no_song {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.songNumber {
+  color: var(--gold-main);
+}
+
+.avatar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 30px;
+  width: 33px;
+  border-radius: 5px;
+  background: var(--purple-deep);
+}
+
+.artist {
+  display: block;
+  font-size: 11px;
+  color: var(--purple-deep);
+}
+
+.cancel button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.result {
+  background: var(--bg-elevated);
+  border: 1.5px solid var(--border-purple);
+  padding: 10px;
+  border-radius: 10px;
+  color: var(--purple-mid);
+}
+
+.result i {
+  color: var(--gold-main);
+}
+
+@media (max-width: 480px) {
+  main {
+    width: 95%;
+    padding: 1rem;
+    border-radius: 10px;
+  }
+
+  .btn {
+    width: 45%;
+  }
+}
